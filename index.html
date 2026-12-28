@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>WeatherNow | Weather Forecast</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="weather.css">
+  <script src="weather.js" defer></script>
+</head>
+
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <i class="fa-solid fa-cloud-sun"></i>
+        WeatherNow
+      </a>
+      <span class="top-label">LIVE WEATHER</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">WEATHER DASHBOARD</p>
+      <h1>Know your weather.</h1>
+      <p class="subtitle">Find current conditions and the forecast for any city.</p>
+    </section>
+
+    <form id="weather-form" class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+
+      <input
+        type="text"
+        id="search"
+        placeholder="Search for a city..."
+        autocomplete="off"
+        aria-label="City name"
+        required
+      >
+
+      <button type="submit" id="searchBtn">Search</button>
+    </form>
+
+    <button type="button" id="locationBtn" class="location-btn">
+      <i class="fa-solid fa-location-crosshairs"></i>
+      Use my current location
+    </button>
+
+    <p id="message" class="message" role="status" aria-live="polite">
+      Search for a city to see its weather.
+    </p>
+
+    <section id="weather-content" class="weather-content" hidden>
+      <div class="location-heading">
+        <div>
+          <p class="eyebrow">CURRENT WEATHER</p>
+          <h2 id="cityName">City</h2>
+          <p id="localTime" class="muted"></p>
+        </div>
+        <span id="weatherBadge" class="weather-badge">Weather</span>
+      </div>
+
+      <div class="current-card">
+        <div class="main-weather">
+          <div>
+            <p class="muted">Current temperature</p>
+            <h3 id="temperature">--°</h3>
+            <p id="condition" class="condition">--</p>
+          </div>
+
+          <i id="mainIcon" class="fa-solid fa-cloud-sun main-icon"></i>
+        </div>
+
+        <p id="feelsLike" class="feels-like">Feels like --°C</p>
+
+        <div class="details-grid">
+          <article class="detail-card">
+            <i class="fa-solid fa-droplet"></i>
+            <div>
+              <p>Humidity</p>
+              <strong id="humidity">--%</strong>
+            </div>
+          </article>
+
+          <article class="detail-card">
+            <i class="fa-solid fa-wind"></i>
+            <div>
+              <p>Wind speed</p>
+              <strong id="wind">-- km/h</strong>
+            </div>
+          </article>
+
+          <article class="detail-card">
+            <i class="fa-solid fa-cloud-rain"></i>
+            <div>
+              <p>Precipitation</p>
+              <strong id="precipitation">-- mm</strong>
+            </div>
+          </article>
+
+          <article class="detail-card">
+            <i class="fa-solid fa-cloud"></i>
+            <div>
+              <p>Cloud cover</p>
+              <strong id="cloudCover">--%</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <section class="forecast-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PLAN AHEAD</p>
+            <h2>5-Day Forecast</h2>
+          </div>
+          <i class="fa-solid fa-calendar-days"></i>
+        </div>
+
+        <div id="forecast" class="forecast-grid"></div>
+      </section>
+    </section>
+
+    <footer>
+      Weather data provided by
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+        Open-Meteo
+      </a>
+    </footer>
+  </main>
+</body>
+</html>
